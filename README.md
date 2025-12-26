@@ -22,6 +22,9 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 # Create virtual environment and install dependencies
 uv sync
 
+# Set up git hooks (enforces PR workflow)
+./.githooks/setup-hooks.sh
+
 # Set up environment variables
 cp .env.example .env
 # Edit .env and add your API keys

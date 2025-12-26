@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Pre-push hook to prevent direct pushes to main branch
+# This enforces the pull request workflow
+
+protected_branch='main'
+current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+
+if [ "$current_branch" = "$protected_branch" ]; then
+    echo ""
+    echo "ERROR: Direct push to '$protected_branch' branch is not allowed!"
+    echo ""
+    echo "Please use the pull request workflow:"
+    echo "  1. Create a feature branch: git checkout -b feature-name"
+    echo "  2. Make your changes and commit"
+    echo "  3. Push feature branch: git push -u origin feature-name"
+    echo "  4. Create a pull request on GitHub"
+    echo ""
+    exit 1
+fi
+
+exit 0
